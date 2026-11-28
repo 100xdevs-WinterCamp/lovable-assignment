@@ -2,7 +2,7 @@
 
 import { OpenRouter } from '@openrouter/sdk';
 import { type InputsUnion1, type OpenResponsesResult } from '@openrouter/sdk/models';
-import { bashExecute, tools } from './tools';
+import { bashExecute, writeFileExecute, readFileExecute, listFilesExecute, tools } from './tools';
 import { convertOutputItemToInput } from './convert';
 import { systemPrompt } from './prompt';
 import type { ToolCall } from '../types';
@@ -31,8 +31,12 @@ export interface AgentResult {
 //    c. Convert response.output to inputs using convertOutputItemToInput (same as CLI)
 //    d. Filter response.output for items with type === "function_call"
 //    e. If no tool calls → return { content: textContent, toolCalls: allToolCalls }
-//    f. For each tool call: parse arguments, run bashExecute(command, projectDir),
-//       track in allToolCalls, push function_call_output back into inputs (same as CLI)
+//    f. For each tool call, execute the right function based on toolcall.name:
+//       - "bash" → bashExecute(JSON.parse(args).command, projectDir)
+//       - "writeFile" → writeFileExecute(JSON.parse(args), projectDir)
+//       - "readFile" → readFileExecute(JSON.parse(args), projectDir)
+//       - "listFiles" → listFilesExecute(JSON.parse(args), projectDir)
+//       Track in allToolCalls, push function_call_output back into inputs
 // 3. If loop exhausts maxIterations, return "Agent reached maximum iterations."
 export async function runAgentLoop(
   inputs: InputsUnion1[],

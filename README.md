@@ -35,10 +35,13 @@ bun test tests/phase1.test.ts
 - [ ] **2.1** Set your `API_KEY` in `.env`
 - [ ] **2.2** Implement `src/testAI.ts` — send one prompt via OpenRouter SDK, print the response
 - [ ] **2.3** Implement `convertStoredMessagesToInputs()` in `src/agent/convert.ts` — converts our stored Message[] into the InputsUnion1[] format the Responses API expects. Your CLI agent kept inputs in memory; now they're on disk, so you need to rebuild them.
-- [ ] **2.4** Implement `runAgentLoop()` in `src/agent/loop.ts` — same loop as your CLI agent, but takes inputs + projectDir and returns `{ content, toolCalls }` instead of reading from stdin/writing to stdout
+- [ ] **2.4** Implement `writeFileExecute()` in `src/agent/tools.ts` — write a file, create parent dirs, block path traversal
+- [ ] **2.5** Implement `readFileExecute()` in `src/agent/tools.ts` — read a file, return error if missing, block path traversal
+- [ ] **2.6** Implement `listFilesExecute()` in `src/agent/tools.ts` — list directory contents, return error if missing, block path traversal
+- [ ] **2.7** Implement `runAgentLoop()` in `src/agent/loop.ts` — same loop as your CLI agent, but takes inputs + projectDir and returns `{ content, toolCalls }`. Must handle all 4 tools: bash, writeFile, readFile, listFiles
 
 **What's already provided** (same as your CLI agent):
-- `tools.ts` — tool definitions + `bashExecute`
+- `tools.ts` — `bashExecute` + tool definitions for all 4 tools (you implement the 3 new executors)
 - `prompt.ts` — system prompt
 - `convert.ts` — `convertOutputItemToInput` + type guard helpers (you add `convertStoredMessagesToInputs`)
 
@@ -144,7 +147,7 @@ curl -s http://localhost:3000/api/projects/YOUR_PROJECT_ID | jq .
 ## Phase 5 — Bonus (Optional)
 
 - [ ] **5.1** `DELETE /api/projects/:id` — delete the project JSON and its directory
-- [ ] **5.2** Add `writeFile` and `readFile` tools to the agent (in `src/agent/tools.ts`)
+- [ ] **5.2** Add more tools to the agent (e.g., `searchFiles` using grep, `runTests` using bun test)
 - [ ] **5.3** Add input validation — return 400 with descriptive error messages for all bad requests
 - [ ] **5.4** Add token usage tracking — store token count per message, return total in project response
 
