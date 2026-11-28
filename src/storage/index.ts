@@ -1,5 +1,3 @@
-// Phase 1 — File-Based Storage Helpers
-
 import type { Project } from "../types";
 import { readdir, unlink } from "fs/promises";
 import path from "path";

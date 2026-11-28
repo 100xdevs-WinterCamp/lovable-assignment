@@ -1,10 +1,9 @@
 // Tool definitions + executors
 
 import { type ResponsesRequestToolFunction } from '@openrouter/sdk/models';
-import { readdir } from 'fs/promises';
+import { readdir, mkdir } from 'fs/promises';
 import path from 'path';
 
-//  PROVIDED: bash tool (same as your CLI agent)
 
 export const bashExecute = async (command: string, cwd: string) => {
   console.log("  [tool] bash: " + command);
@@ -20,40 +19,38 @@ export const bashExecute = async (command: string, cwd: string) => {
   }
 };
 
-// TODO: Implement writeFile — write content to a file inside the project directory
-// 1. Parse the arguments: { filePath: string, content: string }
-// 2. Resolve the full path: path.resolve(cwd, filePath)
-// 3. SECURITY: Check resolved path starts with path.resolve(cwd) — return error if not
-// 4. Create parent directories if needed: mkdir(path.dirname(fullPath), { recursive: true })
-// 5. Write the file: Bun.write(fullPath, content)
-// 6. Return { success: true, path: filePath }
+// TODO: Write a file to disk.
+// 1. Resolve full path: path.resolve(cwd, args.filePath)
+// 2. Security check: fullPath must start with path.resolve(cwd), otherwise return { error: "Path not allowed" }
+// 3. Create parent dirs: mkdir(path.dirname(fullPath), { recursive: true })
+// 4. Write: Bun.write(fullPath, args.content)
+// 5. Return { success: true, path: args.filePath }
 export const writeFileExecute = async (args: { filePath: string; content: string }, cwd: string) => {
   throw new Error("Not implemented — your turn!");
 };
 
-// TODO: Implement readFile — read a file's contents from the project directory
-// 1. Parse the arguments: { filePath: string }
-// 2. Resolve the full path: path.resolve(cwd, filePath)
-// 3. SECURITY: Check resolved path starts with path.resolve(cwd) — return error if not
-// 4. Check if file exists: Bun.file(fullPath).exists()
-// 5. Read and return: { content: await Bun.file(fullPath).text() }
-// 6. Return { error: "File not found" } if it doesn't exist
+// TODO: Read a file from disk.
+// 1. Resolve full path: path.resolve(cwd, args.filePath)
+// 2. Security check: fullPath must start with path.resolve(cwd), otherwise return { error: "Path not allowed" }
+// 3. Check exists: await Bun.file(fullPath).exists()
+// 4. If missing → return { error: "File not found" }
+// 5. Return { content: await Bun.file(fullPath).text() }
 export const readFileExecute = async (args: { filePath: string }, cwd: string) => {
   throw new Error("Not implemented — your turn!");
 };
 
-// TODO: Implement listFiles — list files and directories at a given path
-// 1. Parse the arguments: { dirPath?: string } (default to "." if not provided)
-// 2. Resolve the full path: path.resolve(cwd, dirPath)
-// 3. SECURITY: Check resolved path starts with path.resolve(cwd) — return error if not
-// 4. Read directory: readdir(fullPath, { withFileTypes: true })
-// 5. Map to [{ name, type: "file" | "directory" }] and return { files: [...] }
-// 6. Return { error: "Directory not found" } if it doesn't exist
+// TODO: List files in a directory.
+// 1. Default args.dirPath to "." if not provided
+// 2. Resolve full path: path.resolve(cwd, dirPath)
+// 3. Security check: fullPath must start with path.resolve(cwd), otherwise return { error: "Path not allowed" }
+// 4. Try readdir(fullPath, { withFileTypes: true })
+// 5. Map entries to [{ name: entry.name, type: entry.isDirectory() ? "directory" : "file" }]
+// 6. Return { files: [...] }
+// 7. If directory doesn't exist (catch error) → return { error: "Directory not found" }
 export const listFilesExecute = async (args: { dirPath?: string }, cwd: string) => {
   throw new Error("Not implemented — your turn!");
 };
 
-// --- Tool definitions (the model sees these) ---
 
 export const tools: ResponsesRequestToolFunction[] = [
   {

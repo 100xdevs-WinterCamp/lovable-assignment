@@ -11,7 +11,6 @@ import {
 } from '@openrouter/sdk/models';
 import type { Message } from '../types';
 
-// --- PROVIDED: same as your CLI agent, used by the agent loop ---
 
 export function convertOutputItemToInput(
   item: OpenResponsesResult['output'][number],
@@ -49,19 +48,16 @@ function isFunctionCallOrReasoningItem(
   return item.type === 'function_call' || item.type === 'reasoning';
 }
 
-// Phase 2 TODO: Convert stored messages to API inputs
-
-// TODO: Convert our stored Message[] into InputsUnion1[] for the Responses API.
-// This is NEW — your CLI agent didn't need this because inputs lived in memory.
-// Now conversation history is on disk, so you must rebuild the inputs array.
+// TODO: Take a Message[] array (from our JSON files) and return InputsUnion1[]
+// (the format the OpenRouter Responses API expects).
 //
-// For each message:
-// - User message → { role: "user", content: msg.content }
-// - Assistant message WITHOUT tool calls → { role: "assistant", content: msg.content }
-// - Assistant message WITH tool calls → for each tool call, push TWO items:
-//     1. { type: "function_call", callId: `call_${msg.id}_${i}`, name: tc.name, arguments: tc.arguments }
-//     2. { type: "function_call_output", callId: (same), output: tc.output }
-//   Then if the assistant also had text content, push { role: "assistant", content: msg.content }
+// Loop through each message and push the right shape:
+//   User message      → { role: "user", content: msg.content }
+//   Assistant (no tools) → { role: "assistant", content: msg.content }
+//   Assistant (with tools) → for each toolCall at index i, push BOTH:
+//     { type: "function_call", callId: `call_${msg.id}_${i}`, name: tc.name, arguments: tc.arguments }
+//     { type: "function_call_output", callId: (same callId), output: tc.output }
+//     ...then if msg.content is non-empty, also push { role: "assistant", content: msg.content }
 export function convertStoredMessagesToInputs(
   messages: Message[],
 ): InputsUnion1[] {
