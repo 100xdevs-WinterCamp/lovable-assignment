@@ -1,0 +1,32 @@
+// Phase 1 — File-Based Storage Helpers
+
+import type { Project } from "../types";
+import { readdir, unlink } from "fs/promises";
+import path from "path";
+
+const DATA_DIR = path.join(import.meta.dir, "../../data");
+
+// TODO(student): Return crypto.randomUUID()
+export function generateId(): string {
+  throw new Error("Not implemented — your turn!");
+}
+
+// TODO(student): Write project as JSON to /data/<project.id>.json using Bun.write()
+export async function saveProject(project: Project): Promise<void> {
+  throw new Error("Not implemented — your turn!");
+}
+
+// TODO(student): Read /data/<id>.json using Bun.file(), return null if not found
+export async function loadProject(id: string): Promise<Project | null> {
+  throw new Error("Not implemented — your turn!");
+}
+
+// TODO(student): Read all .json files from /data/, parse each, return as array
+export async function listProjects(): Promise<Project[]> {
+  throw new Error("Not implemented — your turn!");
+}
+
+// TODO(student): Delete /data/<id>.json using unlink(). Don't throw if missing.
+export async function deleteProject(id: string): Promise<void> {
+  throw new Error("Not implemented — your turn!");
+}
