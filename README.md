@@ -30,7 +30,7 @@ bun test tests/phase1.test.ts
 
 ---
 
-## Phase 2 — AI Agent Setup
+## Phase 2 AI Agent Setup
 
 - [ ] **2.1** Set your `API_KEY` in `.env`
 - [ ] **2.2** Implement `src/testAI.ts` — send one prompt via OpenRouter SDK, print the response
@@ -53,7 +53,7 @@ bun test tests/phase2.test.ts
 
 ---
 
-## Phase 3 — Implement API Routes
+## Phase 3 Implement API Routes
 
 ### Project Routes (`src/routes/projects.ts`)
 
@@ -77,7 +77,7 @@ bun test tests/phase3.test.ts
 
 ---
 
-## Phase 4 — End-to-End Test with curl
+## Phase 4 End-to-End Test with curl
 
 Start the server: `bun run start`
 
@@ -144,7 +144,7 @@ curl -s http://localhost:3000/api/projects/YOUR_PROJECT_ID | jq .
 
 ---
 
-## Phase 5 — Bonus (Optional)
+## Phase 5  Bonus (Optional)
 
 - [ ] **5.1** `DELETE /api/projects/:id` — delete the project JSON and its directory
 - [ ] **5.2** Add more tools to the agent (e.g., `searchFiles` using grep, `runTests` using bun test)
