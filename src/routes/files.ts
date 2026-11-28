@@ -6,7 +6,7 @@ import { loadProject } from "../storage";
 import { readdir } from "fs/promises";
 import path from "path";
 
-// TODO(student): GET /api/projects/:id/files
+// TODO: GET /api/projects/:id/files
 // 1. loadProject(req.params.id) → 404 if not found
 // 2. readdir(project.directoryPath, { withFileTypes: true })
 // 3. Map to FileEntry[] { name, type: "file" | "directory" }
@@ -15,7 +15,7 @@ export async function handleListFiles(req: Request, res: Response) {
   res.status(501).json({ error: "Not implemented — your turn!" });
 }
 
-// TODO(student): GET /api/projects/:id/files/*filePath
+// TODO: GET /api/projects/:id/files/*filePath
 // 1. loadProject(req.params.id) → 404 if not found
 // 2. Get file path from req.params.filePath
 // 3. SECURITY: path.resolve(project.directoryPath, filePath) must start with

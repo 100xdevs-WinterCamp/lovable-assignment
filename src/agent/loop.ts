@@ -18,7 +18,7 @@ export interface AgentResult {
   toolCalls: ToolCall[];
 }
 
-// TODO(student): Implement the agent loop.
+// TODO: Implement the agent loop.
 // This is the same while(1) loop from your CLI agent, but instead of reading
 // from stdin and writing to stdout, it takes inputs and returns a result.
 //

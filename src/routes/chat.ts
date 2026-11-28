@@ -6,7 +6,7 @@ import { saveProject, loadProject, generateId } from "../storage";
 import { runAgentLoop } from "../agent/loop";
 import { convertStoredMessagesToInputs } from "../agent/convert";
 
-// TODO(student): POST /api/projects/:id/chat
+// TODO: POST /api/projects/:id/chat
 // 1. req.params.id, req.body.message (validate non-empty, 400 if invalid)
 // 2. loadProject(id) → 404 if not found
 // 3. Create user Message, push to project.messages

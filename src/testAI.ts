@@ -1,6 +1,6 @@
 // Phase 2 — Verify AI Setup (bun run src/testAI.ts)
 //
-// TODO(student):
+// TODO:
 // 1. Import OpenRouter from "@openrouter/sdk"
 // 2. Create a client: new OpenRouter({ apiKey: process.env.API_KEY })
 // 3. Send a request using client.responses.send({ responsesRequest: { model, input } })

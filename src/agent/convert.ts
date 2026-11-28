@@ -49,9 +49,9 @@ function isFunctionCallOrReasoningItem(
   return item.type === 'function_call' || item.type === 'reasoning';
 }
 
-// --- Phase 2 TODO: Convert stored messages to API inputs ---
+// Phase 2 TODO: Convert stored messages to API inputs
 
-// TODO(student): Convert our stored Message[] into InputsUnion1[] for the Responses API.
+// TODO: Convert our stored Message[] into InputsUnion1[] for the Responses API.
 // This is NEW — your CLI agent didn't need this because inputs lived in memory.
 // Now conversation history is on disk, so you must rebuild the inputs array.
 //
